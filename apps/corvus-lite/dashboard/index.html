@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CORVUS — Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/dashboard.css">
+</head>
+<body>
+
+  <header>
+    <div class="logo">CORVUS</div>
+    <div class="header-right">
+      <select class="webhook-select" id="webhook-select" onchange="switchWebhook()"></select>
+      <button class="btn-sm" onclick="openModal()">+ 追加</button>
+      <button class="btn-sm" onclick="logout()">ログアウト</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- 左：メッセージ一覧 -->
+    <div class="messages-panel">
+      <div class="panel-header">
+        <span class="panel-title">送信済みメッセージ</span>
+        <span class="message-count" id="msg-count">0</span>
+      </div>
+      <div class="message-list" id="message-list">
+        <div class="empty-state">
+          <div class="empty-icon">CORVUS</div>
+          <div>まだメッセージがありません</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 右：投稿パネル -->
+    <div class="compose-panel">
+      <div class="compose-title">新規メッセージ</div>
+      <textarea id="compose-input" placeholder="メッセージを入力..." maxlength="2000" oninput="updateCharCount()"></textarea>
+      <div class="char-count" id="char-count">0 / 2000</div>
+      <button class="send-btn" id="send-btn" onclick="sendMessage()">SEND</button>
+    </div>
+  </div>
+
+  <!-- トースト -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Webhook追加モーダル -->
+  <div class="modal-overlay" id="modal">
+    <div class="modal">
+      <div class="modal-title">Webhook を追加</div>
+      <input type="text" id="modal-name" placeholder="チャンネル名（例: お知らせ）">
+      <input type="text" id="modal-url" placeholder="https://discord.com/api/webhooks/...">
+      <div class="modal-actions">
+        <button class="cancel" onclick="closeModal()">CANCEL</button>
+        <button class="confirm" onclick="addWebhook()">ADD</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/js/dashboard.js"></script>
+</body>
+</html>
