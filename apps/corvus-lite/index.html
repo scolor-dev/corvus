@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CORVUS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/base.css">
+  <link rel="stylesheet" href="./assets/css/index.css">
+</head>
+<body>
+  <div class="container">
+    <div class="logo">CORVUS</div>
+    <div class="tagline">Discord Webhook Manager</div>
+
+    <div class="card">
+      <div class="card-title">Webhook URL を入力して開始</div>
+
+      <div class="input-wrap">
+        <input type="text" id="webhook-name" placeholder="チャンネル名（例: お知らせ）">
+      </div>
+
+      <div class="input-wrap">
+        <input type="password" id="webhook-url" placeholder="https://discord.com/api/webhooks/...">
+        <button class="toggle-btn" onclick="toggleVisibility()">表示</button>
+      </div>
+
+      <div class="error" id="error-msg">Webhook URLを正しく入力してください</div>
+
+      <button class="submit-btn" onclick="connect()">CONNECT</button>
+
+      <p class="hint">
+        Webhook URLは <a href="https://support.discord.com/hc/ja/articles/228383668" target="_blank">Discordの設定</a> から取得できます。<br>
+        入力した情報はブラウザのローカルストレージにのみ保存されます。
+      </p>
+    </div>
+  </div>
+
+  <script src="./assets/js/index.js"></script>
+</body>
+</html>
